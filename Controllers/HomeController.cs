@@ -1,11 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using VeterinerKlinigi.Data;
 
 namespace VeterinerKlinigi.Controllers;
 
-public class HomeController : Controller
+public class HomeController(KlinikContext db) : Controller
 {
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        return View();
+        var hizmetler = await db.Hizmetler.AsNoTracking().OrderBy(h => h.Ad).ToListAsync();
+        return View(hizmetler);
     }
 }

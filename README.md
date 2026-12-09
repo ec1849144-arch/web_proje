@@ -12,3 +12,7 @@ Bu projede ASP.NET Core MVC kullanarak bir veteriner kliniği için randevu ve h
 ## İlk gün
 
 MVC projesi ve kliniğin tanıtım sayfası hazır. .NET 10 SDK ile proje klasöründe `dotnet run` komutunu çalıştırıp terminalde görünen adresi açabilirsiniz.
+
+## İkinci gün
+
+SQLite bağlantısı ve ilk EF Core migration eklendi. Uygulama başlarken klinik.db oluşturulur. Ana sayfadaki hizmet tablosu örnek süre ve ücretleri bu veritabanından okur. İlk çalıştırmada NuGet paketlerini indirmek için internet gerekir.
