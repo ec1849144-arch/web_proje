@@ -1,0 +1,14 @@
+@model VeterinerKlinigi.Models.HesapFormu
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Üye ol</title></head>
+<body><main>
+<h1>Üye ol</h1>
+<form asp-action="Kayit" method="post">
+    <div asp-validation-summary="All"></div>
+    <p><label asp-for="Eposta">E-posta</label> <input asp-for="Eposta" type="email" required /></p>
+    <p><label asp-for="Parola">Şifre</label> <input asp-for="Parola" type="password" required /></p>
+    <p>En az 6 karakter, büyük ve küçük harf, rakam ve özel karakter kullan.</p>
+    <button>Üye ol</button>
+</form>
+<a href="/">Ana sayfa</a>
+</main></body></html>

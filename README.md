@@ -16,3 +16,11 @@ MVC projesi ve kliniğin tanıtım sayfası hazır. .NET 10 SDK ile proje klasö
 ## İkinci gün
 
 SQLite bağlantısı ve ilk EF Core migration eklendi. Uygulama başlarken klinik.db oluşturulur. Ana sayfadaki hizmet tablosu örnek süre ve ücretleri bu veritabanından okur. İlk çalıştırmada NuGet paketlerini indirmek için internet gerekir.
+
+## Üçüncü gün
+
+ASP.NET Core Identity ile kayıt, giriş, çıkış ve Admin, Veteriner, Üye rolleri eklendi. Klinik verileri klinik.db içinde, hesaplar uyelik.db içinde tutulur.
+
+İlk çalıştırmadan önce appsettings.json içindeki Odev → OgrenciNumarasi alanına öğrenci numaranı yaz. Visual Studio'da VeterinerKlinigi profilini çalıştır. Development profilinde oluşturulan yerel ders hesabına öğrenci numaranın sonuna @sakarya.edu.tr ekleyerek ve sau şifresiyle giriş yapabilirsin.
+
+Üye ol bağlantısıyla kaydolduğunda Üye rolü atanır. Admin panelinde kayıtlı bir üyeye Veteriner yetkisi verilebilir. Yeni yetki, kullanıcının sonraki girişinde etkinleşir.

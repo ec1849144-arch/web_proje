@@ -1,0 +1,25 @@
+@model List<Microsoft.AspNetCore.Identity.IdentityUser>
+@inject Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser> Uyeler
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Admin paneli</title></head>
+<body><main>
+<h1>Admin paneli</h1>
+<table>
+<thead><tr><th>E-posta</th><th>Roller</th><th>İşlem</th></tr></thead>
+<tbody>
+@foreach (var uye in Model)
+{
+    var roller = await Uyeler.GetRolesAsync(uye);
+    <tr><td>@uye.Email</td><td>@string.Join(", ", roller)</td><td>
+    @if (!roller.Contains("Admin") && !roller.Contains("Veteriner"))
+    {
+        <form asp-action="VeterinerAta" method="post">
+            <input type="hidden" name="id" value="@uye.Id" />
+            <button>Veteriner yetkisi ver</button>
+        </form>
+    }
+    </td></tr>
+}
+</tbody></table>
+<a href="/">Ana sayfa</a>
+</main></body></html>
