@@ -1,0 +1,71 @@
+@using VeterinerKlinigi.Models
+@model KlinikSayfa
+<h1>Klinik yönetimi</h1>
+@if (TempData["Uyari"] is string mesaj)
+{
+    <p class="alert alert-warning">@mesaj</p>
+}
+<section>
+    <h2>Hizmetler</h2>
+    <p><a asp-action="Hizmet">Hizmet ekle</a></p>
+    @foreach (var hizmet in Model.Hizmetler)
+    {
+        <article>
+            <span>@hizmet.Ad · @hizmet.SureDakika dk · @hizmet.Ucret ₺</span>
+            <a asp-action="Hizmet" asp-route-id="@hizmet.Id">Düzenle</a>
+            <form asp-action="Sil" asp-route-id="@hizmet.Id" asp-route-tur="hizmet" method="post"
+                  onsubmit="return confirm('Hizmet silinsin mi?')"><button>Sil</button></form>
+        </article>
+    }
+</section>
+<section>
+    <h2>Veteriner hekimler</h2>
+    <p><a asp-action="Hekim">Hekim ekle</a></p>
+    @foreach (var hekim in Model.Hekimler)
+    {
+        var ids = Model.Yetkiler.Where(y => y.HekimId == hekim.Id).Select(y => y.HizmetId);
+        var adlar = Model.Hizmetler.Where(h => ids.Contains(h.Id)).Select(h => h.Ad);
+        <article>
+            <span><strong>@hekim.Ad</strong> · @hekim.Uzmanlik<br>@string.Join(", ", adlar)</span>
+            <a asp-action="Hekim" asp-route-id="@hekim.Id">Düzenle</a>
+            <form asp-action="Sil" asp-route-id="@hekim.Id" asp-route-tur="hekim" method="post"
+                  onsubmit="return confirm('Hekim profili ve müsaitlik saatleri silinsin mi?')"><button>Sil</button></form>
+        </article>
+    }
+</section>
+<section>
+    <h2>Haftalık çalışma saatleri</h2>
+    <p>Önce kliniğin açık olduğu saatleri, ardından aynı gün için hekimin müsaitliğini ekleyin.</p>
+    <form asp-action="Saat" method="post" class="mb-4">
+        <label>Klinik veya hekim
+            <select name="HekimId">
+                <option value="">Klinik</option>
+                @foreach (var hekim in Model.Hekimler)
+                {
+                    <option value="@hekim.Id">@hekim.Ad</option>
+                }
+            </select>
+        </label>
+        <label>Gün
+            <select name="Gun">
+                @foreach (var gun in new[] { 1, 2, 3, 4, 5, 6, 0 })
+                {
+                    <option value="@gun">@Mesai.Gunler[gun]</option>
+                }
+            </select>
+        </label>
+        <label>Başlangıç <input type="time" name="Baslangic" required></label>
+        <label>Bitiş <input type="time" name="Bitis" required></label>
+        <button>Saat ekle</button>
+    </form>
+    @foreach (var saat in Model.Saatler)
+    {
+        var ad = Model.Hekimler.FirstOrDefault(h => h.Id == saat.HekimId)?.Ad ?? "Klinik";
+        <article>
+            <span>@ad · @Mesai.Gunler[saat.Gun] · @saat.Baslangic.ToString("HH:mm") – @saat.Bitis.ToString("HH:mm")</span>
+            <form asp-action="Sil" asp-route-id="@saat.Id" asp-route-tur="saat" method="post">
+                <button>Kaldır</button>
+            </form>
+        </article>
+    }
+</section>

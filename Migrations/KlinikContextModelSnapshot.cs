@@ -20,5 +20,43 @@ public class KlinikContextModelSnapshot : ModelSnapshot
             b.HasKey("Id");
             b.ToTable("Hizmetler");
         });
+        modelBuilder.Entity("VeterinerKlinigi.Models.Hekim", b =>
+        {
+            b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("INTEGER");
+            b.Property<string>("Ad").IsRequired().HasColumnType("TEXT");
+            b.Property<string>("Uzmanlik").IsRequired().HasColumnType("TEXT");
+            b.Property<string>("Hesap").IsRequired().HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("Hesap").IsUnique();
+            b.ToTable("Hekimler");
+        });
+        modelBuilder.Entity("VeterinerKlinigi.Models.Yetkinlik", b =>
+        {
+            b.Property<int>("HekimId").HasColumnType("INTEGER");
+            b.Property<int>("HizmetId").HasColumnType("INTEGER");
+            b.HasKey("HekimId", "HizmetId");
+            b.HasIndex("HizmetId");
+            b.ToTable("Yetkiler");
+        });
+        modelBuilder.Entity("VeterinerKlinigi.Models.Mesai", b =>
+        {
+            b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("INTEGER");
+            b.Property<int?>("HekimId").HasColumnType("INTEGER");
+            b.Property<int>("Gun").HasColumnType("INTEGER");
+            b.Property<TimeOnly>("Baslangic").HasColumnType("TEXT");
+            b.Property<TimeOnly>("Bitis").HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("HekimId");
+            b.ToTable("Saatler");
+        });
+        modelBuilder.Entity("VeterinerKlinigi.Models.Yetkinlik")
+            .HasOne("VeterinerKlinigi.Models.Hekim", null).WithMany()
+            .HasForeignKey("HekimId").OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity("VeterinerKlinigi.Models.Yetkinlik")
+            .HasOne("VeterinerKlinigi.Models.Hizmet", null).WithMany()
+            .HasForeignKey("HizmetId").OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity("VeterinerKlinigi.Models.Mesai")
+            .HasOne("VeterinerKlinigi.Models.Hekim", null).WithMany()
+            .HasForeignKey("HekimId").OnDelete(DeleteBehavior.Cascade);
     }
 }

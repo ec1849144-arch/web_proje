@@ -1,0 +1,32 @@
+@model VeterinerKlinigi.Models.Hekim
+@using Microsoft.AspNetCore.Identity
+@using VeterinerKlinigi.Models
+@{
+    int[] secilen = ViewBag.Secilen;
+}
+<h1>Hekim profili</h1>
+<section>
+<form asp-action="Hekim" method="post">
+    <div asp-validation-summary="All"></div>
+    <input type="hidden" asp-for="Id">
+    <label>Ad soyad <input asp-for="Ad" required></label>
+    <label>Uzmanlık alanları <input asp-for="Uzmanlik" required></label>
+    <label>Veteriner hesabı
+        <select asp-for="Hesap" required>
+            <option value="">Hesap seçin</option>
+            @foreach (IdentityUser hesap in ViewBag.Hesaplar)
+            {
+                <option value="@hesap.Id">@hesap.Email</option>
+            }
+        </select>
+    </label>
+    <p>Hesap listede yoksa admin panelinden üyeye veteriner yetkisi verin.</p>
+    <fieldset><legend>Verdiği hizmetler</legend>
+    @foreach (Hizmet hizmet in ViewBag.Hizmetler)
+    {
+        <label><input type="checkbox" name="hizmetler" value="@hizmet.Id" checked="@secilen.Contains(hizmet.Id)"> @hizmet.Ad</label>
+    }
+    </fieldset>
+    <button>Kaydet</button>
+</form>
+</section>

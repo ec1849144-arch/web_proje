@@ -24,3 +24,11 @@ ASP.NET Core Identity ile kayıt, giriş, çıkış ve Admin, Veteriner, Üye ro
 İlk çalıştırmadan önce appsettings.json içindeki Odev → OgrenciNumarasi alanına öğrenci numaranı yaz. Visual Studio'da VeterinerKlinigi profilini çalıştır. Development profilinde oluşturulan yerel ders hesabına öğrenci numaranın sonuna @sakarya.edu.tr ekleyerek ve sau şifresiyle giriş yapabilirsin.
 
 Üye ol bağlantısıyla kaydolduğunda Üye rolü atanır. Admin panelinde kayıtlı bir üyeye Veteriner yetkisi verilebilir. Yeni yetki, kullanıcının sonraki girişinde etkinleşir.
+
+## Dördüncü gün
+
+Admin panelindeki Klinik yönetimi ekranından hizmet adını, süresini ve ücretini düzenleyebilirsiniz. Hekim profili oluşturmak için önce bir üyeye Veteriner yetkisi verin. Hekim ekle ekranında hesabı, uzmanlık alanlarını ve verdiği hizmetleri seçin. Profil silinince hesaba ait üyelik devam eder.
+
+Haftalık çalışma planında önce klinik için bir gün ve saat aralığı ekleyin. Ardından aynı gün içinde bir hekim için uygun saatleri tanımlayın. Öğle arası için iki ayrı aralık ekleyebilirsiniz. Saati değiştirmek için eski aralığı kaldırıp yenisini ekleyin. Klinik aralığını kaldırmadan önce bağlı hekim saatlerini kaldırın.
+
+Örnek kontrol için pazartesi kliniğe 09.00–18.00, hekime 10.00–12.00 girin. Aynı hekim için 11.00–13.00 çakışma, 17.00–19.00 ise çalışma saati uyarısı vermelidir.

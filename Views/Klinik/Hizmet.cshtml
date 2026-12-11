@@ -1,0 +1,12 @@
+@model VeterinerKlinigi.Models.Hizmet
+<h1>Hizmet bilgileri</h1>
+<section>
+<form asp-action="Hizmet" method="post">
+    <div asp-validation-summary="All"></div>
+    <input type="hidden" asp-for="Id">
+    <label>Hizmet adı <input asp-for="Ad" required></label>
+    <label>Süre (dakika) <input asp-for="SureDakika" min="1" max="1440" required></label>
+    <label>Ücret (₺) <input asp-for="Ucret" type="number" min="0" step="0.01" required></label>
+    <button>Kaydet</button>
+</form>
+</section>
