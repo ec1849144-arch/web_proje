@@ -1,0 +1,14 @@
+@model VeterinerKlinigi.Models.Hayvan
+<h1>@(Model.Id == 0 ? "Hayvan ekle" : "Hayvanı düzenle")</h1>
+<section>
+<form asp-action="Form" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="All"></div>
+    <label>Ad <input asp-for="Ad" required></label>
+    <label>Tür <input asp-for="Tur" required></label>
+    <label>Irk <input asp-for="Irk" required></label>
+    <label>Doğum tarihi <input asp-for="Dogum" type="date" asp-format="{0:yyyy-MM-dd}"
+        max="@DateTime.Today.ToString("yyyy-MM-dd")" required></label>
+    <label>Kilo (kg) <input asp-for="Kilo" type="number" min="0.001" step="0.001" required></label>
+    <button>Kaydet</button>
+</form>
+</section>

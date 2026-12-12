@@ -32,3 +32,9 @@ Admin panelindeki Klinik yönetimi ekranından hizmet adını, süresini ve ücr
 Haftalık çalışma planında önce klinik için bir gün ve saat aralığı ekleyin. Ardından aynı gün içinde bir hekim için uygun saatleri tanımlayın. Öğle arası için iki ayrı aralık ekleyebilirsiniz. Saati değiştirmek için eski aralığı kaldırıp yenisini ekleyin. Klinik aralığını kaldırmadan önce bağlı hekim saatlerini kaldırın.
 
 Örnek kontrol için pazartesi kliniğe 09.00–18.00, hekime 10.00–12.00 girin. Aynı hekim için 11.00–13.00 çakışma, 17.00–19.00 ise çalışma saati uyarısı vermelidir.
+
+## Beşinci gün
+
+Üye hesabıyla giriş yapıp **Hayvanlarım ve aşı takvimi** bağlantısını açın. Birden fazla hayvan ekleyebilir, bilgilerini düzenleyebilir ve her hayvanın aşı geçmişini yönetebilirsiniz. Sonraki doz isteğe bağlıdır. Aynı adla daha yeni bir uygulama girildiğinde önceki kaydın hatırlatması kapanır. Hayvanı silmek ona ait aşıları da siler.
+
+Sahip bilgisi oturumdan alınır. Erişim kontrolünü denemek için bir üye hesabında hayvan düzenleme adresini kopyalayın. Başka bir üye hesabında aynı adresi açtığınızda 404 yanıtı almalısınız.

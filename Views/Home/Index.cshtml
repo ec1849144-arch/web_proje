@@ -21,6 +21,10 @@
         @if (User.Identity?.IsAuthenticated == true)
         {
             <span>@User.Identity.Name</span>
+            @if (User.IsInRole("Üye"))
+            {
+                <a href="/Hayvan">Hayvanlarım ve aşı takvimi</a>
+            }
             @if (User.IsInRole("Admin"))
             {
                 <a asp-controller="Admin" asp-action="Index">Admin paneli</a>
@@ -40,7 +44,7 @@
         <ul>
             <li>Evcil hayvan için uygun hekim ve saat seçerek randevu alma</li>
             <li>Veteriner hekimin randevuları onaylaması ve muayene notu eklemesi</li>
-            <li>Yapılan aşıları ve bir sonraki doz tarihini görüntüleme</li>
+
         </ul>
         <h2>Klinik hizmetleri</h2>
         <table class="table table-striped">

@@ -1,0 +1,26 @@
+@model VeterinerKlinigi.Models.Asi
+@{
+    VeterinerKlinigi.Models.Hayvan hayvan = ViewBag.Hayvan;
+}
+<h1>@hayvan.Ad · @(Model.Id == 0 ? "Aşı ekle" : "Aşıyı düzenle")</h1>
+<section>
+<form asp-action="AsiForm" asp-route-id="@Model.Id" asp-route-hayvanId="@hayvan.Id" method="post">
+    <div asp-validation-summary="All"></div>
+    <label>Aşı adı <input asp-for="Ad" required></label>
+    <label>Uygulama tarihi <input asp-for="Tarih" type="date" asp-format="{0:yyyy-MM-dd}"
+        min="@hayvan.Dogum.ToString("yyyy-MM-dd")" max="@DateTime.Today.ToString("yyyy-MM-dd")" required></label>
+    <label>Sonraki doz (isteğe bağlı) <input asp-for="SonrakiDoz" type="date" asp-format="{0:yyyy-MM-dd}"></label>
+    <button>Kaydet</button>
+</form>
+</section>
+<script>
+    const tarih = document.querySelector('#Tarih');
+    const doz = document.querySelector('#SonrakiDoz');
+    function kontrol() {
+        doz.setCustomValidity(doz.value && doz.value <= tarih.value
+            ? 'Sonraki doz uygulama tarihinden sonra olmalı.' : '');
+    }
+    tarih.addEventListener('input', kontrol);
+    doz.addEventListener('input', kontrol);
+    kontrol();
+</script>

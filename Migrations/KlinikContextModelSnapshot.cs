@@ -58,5 +58,31 @@ public class KlinikContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("VeterinerKlinigi.Models.Mesai")
             .HasOne("VeterinerKlinigi.Models.Hekim", null).WithMany()
             .HasForeignKey("HekimId").OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity("VeterinerKlinigi.Models.Hayvan", b =>
+        {
+            b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("INTEGER");
+            b.Property<string>("SahipId").IsRequired().HasColumnType("TEXT");
+            b.Property<string>("Ad").IsRequired().HasColumnType("TEXT");
+            b.Property<string>("Tur").IsRequired().HasColumnType("TEXT");
+            b.Property<string>("Irk").IsRequired().HasColumnType("TEXT");
+            b.Property<DateOnly>("Dogum").HasColumnType("TEXT");
+            b.Property<decimal>("Kilo").HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("SahipId");
+            b.ToTable("Hayvanlar");
+        });
+        modelBuilder.Entity("VeterinerKlinigi.Models.Asi", b =>
+        {
+            b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("INTEGER");
+            b.Property<int>("HayvanId").HasColumnType("INTEGER");
+            b.Property<string>("Ad").IsRequired().HasColumnType("TEXT");
+            b.Property<DateOnly>("Tarih").HasColumnType("TEXT");
+            b.Property<DateOnly?>("SonrakiDoz").HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("HayvanId");
+            b.ToTable("Asilar");
+            b.HasOne("VeterinerKlinigi.Models.Hayvan", null).WithMany("Asilar")
+                .HasForeignKey("HayvanId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
     }
 }
