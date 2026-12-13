@@ -23,6 +23,7 @@
             <span>@User.Identity.Name</span>
             @if (User.IsInRole("Üye"))
             {
+                <a href="/Randevu">Randevu al ve taleplerimi gör</a>
                 <a href="/Hayvan">Hayvanlarım ve aşı takvimi</a>
             }
             @if (User.IsInRole("Admin"))

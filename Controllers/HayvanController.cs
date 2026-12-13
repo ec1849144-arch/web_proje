@@ -100,7 +100,12 @@ public class HayvanController(KlinikContext db, UserManager<IdentityUser> uyeler
     [HttpPost]
     public async Task<IActionResult> Sil(int id)
     {
+        await using var islem = await db.Database.BeginTransactionAsync();
+        if (!await Kayitlar.AnyAsync(h => h.Id == id)) return NotFound();
+        if (await db.Randevular.AnyAsync(r => r.HayvanId == id))
+            return BadRequest("Randevu kaydı bulunan hayvan silinemez.");
         if (await Kayitlar.Where(h => h.Id == id).ExecuteDeleteAsync() == 0) return NotFound();
+        await islem.CommitAsync();
         return RedirectToAction(nameof(Index));
     }
 }

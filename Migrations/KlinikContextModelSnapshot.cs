@@ -84,5 +84,31 @@ public class KlinikContextModelSnapshot : ModelSnapshot
             b.HasOne("VeterinerKlinigi.Models.Hayvan", null).WithMany("Asilar")
                 .HasForeignKey("HayvanId").OnDelete(DeleteBehavior.Cascade).IsRequired();
         });
+        modelBuilder.Entity("VeterinerKlinigi.Models.Randevu", b =>
+        {
+            b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("INTEGER");
+            b.Property<int>("HayvanId").HasColumnType("INTEGER");
+            b.Property<int>("HekimId").HasColumnType("INTEGER");
+            b.Property<int>("HizmetId").HasColumnType("INTEGER");
+            b.Property<int>("SureDakika").HasColumnType("INTEGER");
+            b.Property<decimal>("Ucret").HasColumnType("TEXT");
+            b.Property<DateTime>("Baslangic").HasColumnType("TEXT");
+            b.Property<DateTime>("Bitis").HasColumnType("TEXT");
+            b.Property<string>("Durum").IsRequired().HasColumnType("TEXT");
+            b.Property<string>("HayvanAdi").IsRequired().HasColumnType("TEXT");
+            b.Property<string>("HekimAdi").IsRequired().HasColumnType("TEXT");
+            b.Property<string>("HizmetAdi").IsRequired().HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.ToTable("Randevular");
+            b.HasIndex("HayvanId");
+            b.HasOne("VeterinerKlinigi.Models.Hayvan", null).WithMany()
+                .HasForeignKey("HayvanId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasIndex("HekimId");
+            b.HasOne("VeterinerKlinigi.Models.Hekim", null).WithMany()
+                .HasForeignKey("HekimId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasIndex("HizmetId");
+            b.HasOne("VeterinerKlinigi.Models.Hizmet", null).WithMany()
+                .HasForeignKey("HizmetId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+        });
     }
 }

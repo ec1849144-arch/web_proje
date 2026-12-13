@@ -4,6 +4,7 @@ using VeterinerKlinigi.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<VeterinerKlinigi.Services.RandevuServisi>();
 
 builder.Services.AddDbContext<KlinikContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Klinik")));

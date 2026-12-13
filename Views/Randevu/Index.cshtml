@@ -1,0 +1,115 @@
+@using VeterinerKlinigi.Models
+@model RandevuSayfa
+@{
+    Layout = "_Klinik";
+    ViewData["UyeSayfasi"] = true;
+    ViewData["Title"] = "Randevularım";
+    List<Mesai> saatler = ViewBag.Saatler;
+    var bugun = VeterinerKlinigi.Services.RandevuServisi.Simdi.ToString("yyyy-MM-dd");
+    var tarih = Model.Tarih.ToString("yyyy-MM-dd");
+    var hizmet = Model.Hizmetler.FirstOrDefault(h => h.Id == Model.HizmetId);
+}
+<h1>Randevularım</h1>
+@if (TempData["Hata"] is string hata)
+{
+    <p class="alert alert-warning" role="alert">@hata</p>
+}
+@if (TempData["Basari"] is string mesaj)
+{
+    <p class="alert alert-success" role="status">@mesaj</p>
+}
+<section>
+<h2>Randevu al</h2>
+@if (Model.Hayvanlar.Count == 0)
+{
+    <a href="/Hayvan/Form">Önce hayvanını kaydet</a>
+}
+else if (Model.Hizmetler.Count == 0)
+{
+    <p>Henüz hizmet tanımlanmadı.</p>
+}
+else
+{
+    <form method="get" asp-action="Index">
+        <label>Hizmet
+            <select name="hizmetId" required>
+                @foreach (var h in Model.Hizmetler)
+                {
+                    <option value="@h.Id" selected="@(h.Id == Model.HizmetId)">@h.Ad · @h.SureDakika dk · @h.Ucret ₺</option>
+                }
+            </select>
+        </label>
+        <label>Tarih <input type="date" name="tarih" value="@tarih" min="@bugun" required></label>
+        <button>Hekimleri göster</button>
+    </form>
+    <div id="sonuc">
+    <hr>
+    <h3 class="h5">@hizmet?.Ad · @Model.Tarih.ToString("dd.MM.yyyy")</h3>
+    @if (!saatler.Any(m => m.HekimId == null))
+    {
+        <p>Bu gün için klinik çalışma saati tanımlanmamış.</p>
+    }
+    else
+    {
+        <form asp-action="Al" method="post">
+            <input type="hidden" name="hizmetId" value="@Model.HizmetId">
+            <input type="hidden" name="tarih" value="@tarih">
+            <label>Hayvan
+                <select name="hayvanId" required>
+                    @foreach (var hayvan in Model.Hayvanlar)
+                    {
+                        <option value="@hayvan.Id">@hayvan.Ad · @hayvan.Tur</option>
+                    }
+                </select>
+            </label>
+            <fieldset>
+            <legend>Hekimlerin çalışma saatleri</legend>
+            @foreach (var hekim in Model.Hekimler)
+            {
+                var vardiyalar = saatler.Where(m => m.HekimId == hekim.Id).OrderBy(m => m.Baslangic).ToList();
+                if (vardiyalar.Count == 0) continue;
+                <label><input type="radio" name="hekimId" value="@hekim.Id" required>
+                    @hekim.Ad · @hekim.Uzmanlik
+                    @foreach (var m in vardiyalar)
+                    {
+                        <span class="ms-2">@m.Baslangic.ToString("HH:mm")–@m.Bitis.ToString("HH:mm")</span>
+                    }
+                </label>
+            }
+            </fieldset>
+            @if (Model.Hekimler.Any(h => saatler.Any(m => m.HekimId == h.Id)))
+            {
+                <label>Başlangıç saati <input type="time" name="saat" required></label>
+                <p>Seçtiğin saatin dolu olup olmadığı talebi gönderdiğinde kontrol edilir.</p>
+                <button>Randevu talebi gönder</button>
+            }
+            else
+            {
+                <p>Bu hizmet için o gün çalışan hekim bulunamadı.</p>
+            }
+        </form>
+    }
+    </div>
+    <script>
+        document.querySelector('form[method="get"]').addEventListener('change', () => {
+            document.getElementById('sonuc').hidden = true;
+        });
+    </script>
+}
+</section>
+<section>
+<h2>Taleplerim</h2>
+@if (Model.Kayitlar.Count == 0)
+{
+    <p>Henüz randevu talebin yok.</p>
+}
+@foreach (var r in Model.Kayitlar)
+{
+    <article>
+        <span><strong>@r.HayvanAdi · @r.HizmetAdi</strong><br>
+            @r.HekimAdi · @r.Baslangic.ToString("dd.MM.yyyy HH:mm")–@r.Bitis.ToString("HH:mm")<br>
+            @r.SureDakika dk · @r.Ucret ₺</span>
+        <strong>@r.Durum</strong>
+    </article>
+}
+</section>

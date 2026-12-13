@@ -38,3 +38,9 @@ Haftalık çalışma planında önce klinik için bir gün ve saat aralığı ek
 Üye hesabıyla giriş yapıp **Hayvanlarım ve aşı takvimi** bağlantısını açın. Birden fazla hayvan ekleyebilir, bilgilerini düzenleyebilir ve her hayvanın aşı geçmişini yönetebilirsiniz. Sonraki doz isteğe bağlıdır. Aynı adla daha yeni bir uygulama girildiğinde önceki kaydın hatırlatması kapanır. Hayvanı silmek ona ait aşıları da siler.
 
 Sahip bilgisi oturumdan alınır. Erişim kontrolünü denemek için bir üye hesabında hayvan düzenleme adresini kopyalayın. Başka bir üye hesabında aynı adresi açtığınızda 404 yanıtı almalısınız.
+
+## Altıncı gün
+
+Üye hesabında **Randevu al ve taleplerimi gör** bağlantısını açın. Hayvan kaydı, hizmetle eşleştirilmiş bir hekim ve aynı gün için klinik ve hekim saatleri gerekir. Tarih ve hizmeti seçip **Hekimleri göster** düğmesine basın. Ekran haftalık çalışma aralıklarını gösterir. Kesin uygunluk gönderim sırasında Türkiye saatine göre kontrol edilir.
+
+RandevuServisi, hayvanın sahipliğini, hekim yetkinliğini ve hizmetin tamamının çalışma aralığına sığmasını denetler. Bekleyen talepler de süreyi ayırır. Örneğin 10.00–10.30 için kayıt varsa aynı hekim veya hayvan için 10.15 reddedilir. Diğer koşullar uygunsa 10.30 kabul edilir. Ücret ve süre talep anındaki değerleriyle saklanır.

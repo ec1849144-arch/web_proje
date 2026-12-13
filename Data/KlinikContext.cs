@@ -13,8 +13,16 @@ public class KlinikContext(DbContextOptions<KlinikContext> options) : DbContext(
     public DbSet<Hayvan> Hayvanlar => Set<Hayvan>();
     public DbSet<Asi> Asilar => Set<Asi>();
 
+    public DbSet<Randevu> Randevular => Set<Randevu>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Randevu>().HasOne<Hayvan>().WithMany()
+            .HasForeignKey(r => r.HayvanId).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Randevu>().HasOne<Hekim>().WithMany()
+            .HasForeignKey(r => r.HekimId).OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Randevu>().HasOne<Hizmet>().WithMany()
+            .HasForeignKey(r => r.HizmetId).OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<Hayvan>().HasIndex(h => h.SahipId);
         modelBuilder.Entity<Hayvan>().HasMany(h => h.Asilar).WithOne()
             .HasForeignKey(a => a.HayvanId).OnDelete(DeleteBehavior.Cascade);

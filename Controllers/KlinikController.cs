@@ -126,9 +126,13 @@ public class KlinikController(KlinikContext db, UserManager<IdentityUser> uyeler
         switch (tur)
         {
             case "hekim":
+                if (await db.Randevular.AnyAsync(r => r.HekimId == id))
+                    return Uyar("Randevuya bağlı kayıt silinemez.");
                 await db.Hekimler.Where(h => h.Id == id).ExecuteDeleteAsync();
                 break;
             case "hizmet":
+                if (await db.Randevular.AnyAsync(r => r.HizmetId == id))
+                    return Uyar("Randevuya bağlı kayıt silinemez.");
                 if (await db.Yetkiler.AnyAsync(y => y.HizmetId == id))
                     return Uyar("Önce hizmeti bağlı hekimlerin profilinden kaldırın.");
                 await db.Hizmetler.Where(h => h.Id == id).ExecuteDeleteAsync();
