@@ -44,3 +44,11 @@ Sahip bilgisi oturumdan alınır. Erişim kontrolünü denemek için bir üye he
 Üye hesabında **Randevu al ve taleplerimi gör** bağlantısını açın. Hayvan kaydı, hizmetle eşleştirilmiş bir hekim ve aynı gün için klinik ve hekim saatleri gerekir. Tarih ve hizmeti seçip **Hekimleri göster** düğmesine basın. Ekran haftalık çalışma aralıklarını gösterir. Kesin uygunluk gönderim sırasında Türkiye saatine göre kontrol edilir.
 
 RandevuServisi, hayvanın sahipliğini, hekim yetkinliğini ve hizmetin tamamının çalışma aralığına sığmasını denetler. Bekleyen talepler de süreyi ayırır. Örneğin 10.00–10.30 için kayıt varsa aynı hekim veya hayvan için 10.15 reddedilir. Diğer koşullar uygunsa 10.30 kabul edilir. Ücret ve süre talep anındaki değerleriyle saklanır.
+
+## Yedinci gün
+
+Üye, Randevularım ekranında kendi bekleyen talebinin tarihini ve saatini değiştirebilir. Bekleyen ve reddedilen talepler silinebilir. Değişiklikte hizmetin kayıtlı süresiyle müsaitlik yeniden kontrol edilir.
+
+Ana sayfadaki Randevu yönetimi ekranında yönetici tüm talepleri, veteriner kendi taleplerini görür. Başlangıçtan önce onay verilebilir. Ret işlemi ayrılan saati serbest bırakır. Randevu başladığında ilgili veteriner muayene notunu girerek onaylı kaydı tamamlar. Hayvan sahibi notu Taleplerim bölümünde görür.
+
+Denemek için birkaç dakika sonrasına bir talep oluşturun. Hekim hesabıyla onaylayın. Başlangıç saatinde sayfayı yenileyin, notu girip muayeneyi tamamlayın. Üye hesabından notu kontrol edin.

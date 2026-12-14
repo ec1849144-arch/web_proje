@@ -13,6 +13,8 @@ public class Randevu
     public decimal Ucret { get; set; }
     public DateTime Baslangic { get; set; }
     public DateTime Bitis { get; set; }
+    public string? MuayeneNotu { get; set; }
+    public int Surum { get; set; }
     public string Durum { get; set; } = "Bekliyor";
 }
 

@@ -110,6 +110,29 @@ else
             @r.HekimAdi · @r.Baslangic.ToString("dd.MM.yyyy HH:mm")–@r.Bitis.ToString("HH:mm")<br>
             @r.SureDakika dk · @r.Ucret ₺</span>
         <strong>@r.Durum</strong>
+        @if (r.Durum == "Bekliyor")
+        {
+            <details>
+                <summary>Tarih ve saati düzenle</summary>
+                <form asp-action="Duzenle" asp-route-id="@r.Id" method="post">
+                    <input type="hidden" name="surum" value="@r.Surum">
+                    <label>Tarih <input name="tarih" type="date" min="@bugun" value="@r.Baslangic.ToString("yyyy-MM-dd")" required></label>
+                    <label>Saat <input name="saat" type="time" value="@r.Baslangic.ToString("HH:mm")" required></label>
+                    <button>Kaydet</button>
+                </form>
+            </details>
+        }
+        @if (r.Durum == "Bekliyor" || r.Durum == "Reddedildi")
+        {
+            <form asp-action="Sil" asp-route-id="@r.Id" method="post" onsubmit="return confirm('Talep silinsin mi?')">
+                <input type="hidden" name="surum" value="@r.Surum">
+                <button>Sil</button>
+            </form>
+        }
+        @if (r.MuayeneNotu != null)
+        {
+            <p class="w-100 text-break"><strong>Muayene notu</strong><br>@r.MuayeneNotu</p>
+        }
     </article>
 }
 </section>

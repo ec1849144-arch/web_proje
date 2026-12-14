@@ -21,6 +21,10 @@
         @if (User.Identity?.IsAuthenticated == true)
         {
             <span>@User.Identity.Name</span>
+            @if (User.IsInRole("Veteriner") || User.IsInRole("Admin"))
+            {
+                <a href="/Takvim">Randevu yönetimi</a>
+            }
             @if (User.IsInRole("Üye"))
             {
                 <a href="/Randevu">Randevu al ve taleplerimi gör</a>

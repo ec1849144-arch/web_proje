@@ -1,0 +1,62 @@
+@model List<VeterinerKlinigi.Models.Randevu>
+@{
+    Layout = "_Klinik";
+    ViewData["Takvim"] = true;
+    ViewData["Title"] = "Randevu yönetimi";
+    int? hekimId = ViewBag.HekimId;
+    var simdi = VeterinerKlinigi.Services.RandevuServisi.Simdi;
+}
+<h1>Randevu yönetimi</h1>
+@if (TempData["Mesaj"] is string mesaj)
+{
+    <p role="status" class="alert alert-info">@mesaj</p>
+}
+@if (Model.Count == 0)
+{
+    <p>Görüntülenecek randevu yok.</p>
+}
+@foreach (var r in Model)
+{
+    <section>
+        <h2 class="h4">@r.HayvanAdi · @r.HizmetAdi</h2>
+        <p>@r.HekimAdi · @r.Baslangic.ToString("dd.MM.yyyy HH:mm")–@r.Bitis.ToString("HH:mm")
+            · @r.SureDakika dk · @r.Ucret ₺</p>
+        <strong>@r.Durum</strong>
+        @if (r.Durum == "Bekliyor")
+        {
+            <form asp-action="Karar" asp-route-id="@r.Id" method="post" class="mt-3">
+                <input type="hidden" name="surum" value="@r.Surum">
+                @if (r.Baslangic > simdi)
+                {
+                    <button name="onay" value="true">Onayla</button>
+                }
+                else
+                {
+                    <p>Talebin başlangıç saati geçti.</p>
+                }
+                <button name="onay" value="false" class="btn btn-outline-danger">Reddet</button>
+            </form>
+        }
+        @if (User.IsInRole("Veteriner") && r.HekimId == hekimId && r.Durum == "Onaylandı")
+        {
+            @if (r.Baslangic <= simdi)
+            {
+                <form asp-action="Tamamla" asp-route-id="@r.Id" method="post">
+                    <input type="hidden" name="surum" value="@r.Surum">
+                    <label>Muayene notu
+                        <textarea class="form-control" name="muayeneNotu" rows="4" maxlength="2000" required></textarea>
+                    </label>
+                    <button>Notu kaydet ve muayeneyi tamamla</button>
+                </form>
+            }
+            else
+            {
+                <p>Muayene notu randevu başladığında girilebilir.</p>
+            }
+        }
+        @if (r.MuayeneNotu != null)
+        {
+            <p class="text-break">@r.MuayeneNotu</p>
+        }
+    </section>
+}

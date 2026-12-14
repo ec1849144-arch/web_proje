@@ -20,7 +20,11 @@
     </style>
 </head>
 <body><main>
-@if (ViewData["UyeSayfasi"] is true)
+@if (ViewData["Takvim"] is true)
+{
+    <nav class="mb-4"><a href="/">Ana sayfa</a> / Randevu yönetimi</nav>
+}
+else if (ViewData["UyeSayfasi"] is true)
 {
     <nav class="mb-4"><a href="/">Ana sayfa</a> / <a href="/Hayvan">Hayvanlarım</a> / <a href="/Randevu">Randevularım</a></nav>
 }

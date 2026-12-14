@@ -37,4 +37,25 @@ public class RandevuController(KlinikContext db, UserManager<IdentityUser> uyele
         TempData[hata == null ? "Basari" : "Hata"] = hata ?? "Randevu talebiniz kaydedildi. Onay bekliyor.";
         return RedirectToAction(nameof(Index), new { hizmetId, tarih = tarih == default ? null : tarih.ToString("yyyy-MM-dd") });
     }
+
+    [HttpPost]
+    public async Task<IActionResult> Duzenle(int id, int surum, DateOnly tarih, TimeOnly? saat)
+    {
+        var hata = !ModelState.IsValid || saat == null || tarih == default
+            ? "Tarih ve saat girin."
+            : await servis.Ertele(SahipId, id, surum, tarih, saat.Value);
+        TempData[hata == null ? "Basari" : "Hata"] = hata ?? "Randevu saati güncellendi.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Sil(int id, int surum)
+    {
+        var adet = await db.Randevular.Where(r => r.Id == id && r.Surum == surum
+            && (r.Durum == "Bekliyor" || r.Durum == "Reddedildi")
+            && db.Hayvanlar.Any(h => h.Id == r.HayvanId && h.SahipId == SahipId)).ExecuteDeleteAsync();
+        if (adet == 0) TempData["Hata"] = "Bu talep artık silinemiyor.";
+        else TempData["Basari"] = "Talep silindi.";
+        return RedirectToAction(nameof(Index));
+    }
 }

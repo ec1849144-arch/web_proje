@@ -94,6 +94,8 @@ public class KlinikContextModelSnapshot : ModelSnapshot
             b.Property<decimal>("Ucret").HasColumnType("TEXT");
             b.Property<DateTime>("Baslangic").HasColumnType("TEXT");
             b.Property<DateTime>("Bitis").HasColumnType("TEXT");
+            b.Property<string>("MuayeneNotu").HasColumnType("TEXT");
+            b.Property<int>("Surum").HasColumnType("INTEGER");
             b.Property<string>("Durum").IsRequired().HasColumnType("TEXT");
             b.Property<string>("HayvanAdi").IsRequired().HasColumnType("TEXT");
             b.Property<string>("HekimAdi").IsRequired().HasColumnType("TEXT");
