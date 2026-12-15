@@ -4,6 +4,7 @@ using VeterinerKlinigi.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<VeterinerKlinigi.Services.AsiServisi>();
 builder.Services.AddScoped<VeterinerKlinigi.Services.RandevuServisi>();
 
 builder.Services.AddDbContext<KlinikContext>(options =>
@@ -35,6 +36,7 @@ using (var scope = app.Services.CreateScope())
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+app.MapControllers();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

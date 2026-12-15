@@ -22,9 +22,19 @@
         </article>
         <h3 class="h5 mt-3">Aşı geçmişi</h3>
         <p><a asp-action="AsiForm" asp-route-hayvanId="@hayvan.Id">Aşı ekle</a></p>
-        @foreach (var asi in hayvan.Asilar.OrderByDescending(a => a.Tarih))
+        <form class="asi-filtre mb-3" method="get" action="/api/hayvanlar/@hayvan.Id/asilar">
+            <fieldset>
+                <legend class="fs-6">Uygulama tarihine göre filtrele</legend>
+                <label class="d-inline-block">Başlangıç <input type="date" name="baslangic"></label>
+                <label class="d-inline-block">Bitiş <input type="date" name="bitis"></label>
+                <button type="submit">Filtrele</button>
+                <button type="reset" class="btn btn-outline-secondary">Temizle</button>
+                <output class="d-block" aria-live="polite"></output>
+            </fieldset>
+        </form>
+        @foreach (var asi in hayvan.Asilar.OrderByDescending(a => a.Tarih).ThenByDescending(a => a.Id))
         {
-            <article>
+            <article data-asi="@asi.Id">
                 <span><strong>@asi.Ad</strong> · @asi.Tarih.ToString("dd.MM.yyyy")
                 @if (asi.SonrakiDoz is DateOnly doz)
                 {
@@ -51,3 +61,43 @@
         }
     </section>
 }
+
+<script>
+for (const form of document.querySelectorAll('.asi-filtre')) {
+    const bilgi = form.querySelector('output');
+    const satirlar = form.closest('section').querySelectorAll('[data-asi]');
+    let istek;
+
+    form.addEventListener('reset', () => {
+        istek?.abort();
+        bilgi.textContent = '';
+        for (const satir of satirlar) satir.hidden = false;
+    });
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        istek?.abort();
+        const kontrol = new AbortController();
+        istek = kontrol;
+        const sorgu = new URLSearchParams(new FormData(form));
+        for (const alan of ['baslangic', 'bitis']) {
+            if (!sorgu.get(alan)) sorgu.delete(alan);
+        }
+        bilgi.textContent = 'Kayıtlar aranıyor…';
+        try {
+            const yanit = await fetch(form.action + '?' + sorgu, { signal: kontrol.signal });
+            if (!yanit.ok) {
+                bilgi.textContent = yanit.status === 400 ? 'Tarih aralığını kontrol et.'
+                    : 'Kayıtlar alınamadı. Sayfayı yenileyip oturumunu kontrol et.';
+                return;
+            }
+            const kayitlar = await yanit.json();
+            const ids = new Set(kayitlar.map(kayit => kayit.id));
+            for (const satir of satirlar) satir.hidden = !ids.has(Number(satir.dataset.asi));
+            bilgi.textContent = ids.size + ' kayıt bulundu.';
+        } catch (hata) {
+            if (!kontrol.signal.aborted) bilgi.textContent = 'Bağlantıyı kontrol edip tekrar dene.';
+        }
+    });
+}
+</script>

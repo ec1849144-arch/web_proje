@@ -52,3 +52,33 @@ RandevuServisi, hayvanın sahipliğini, hekim yetkinliğini ve hizmetin tamamın
 Ana sayfadaki Randevu yönetimi ekranında yönetici tüm talepleri, veteriner kendi taleplerini görür. Başlangıçtan önce onay verilebilir. Ret işlemi ayrılan saati serbest bırakır. Randevu başladığında ilgili veteriner muayene notunu girerek onaylı kaydı tamamlar. Hayvan sahibi notu Taleplerim bölümünde görür.
 
 Denemek için birkaç dakika sonrasına bir talep oluşturun. Hekim hesabıyla onaylayın. Başlangıç saatinde sayfayı yenileyin, notu girip muayeneyi tamamlayın. Üye hesabından notu kontrol edin.
+
+## Sekizinci gün — Aşı geçmişi REST API’si
+
+Üye hesabında **Hayvanlarım ve aşı takvimi** ekranını açın. Bir hayvanın aşı geçmişinde başlangıç ve bitiş tarihlerini seçip **Filtrele** düğmesine basın. İki sınır da dahildir. Bir alanı boş bırakırsanız yalnızca diğer sınır uygulanır. **Temizle** tüm kayıtları yeniden gösterir.
+
+`GET /api/hayvanlar/{hayvanId}/asilar` oturumdaki üyeye ait hayvanın aşılarını uygulama tarihine göre en yeniden en eskiye sıralar. AsiServisi, LINQ ile sahiplik ve tarih filtrelerini uygular. AsiDto yalnızca aşı kimliğini, adını, uygulama ve sonraki doz tarihlerini içerir.
+
+### Örnek istek
+
+Aşağıdaki örnekte 3 yerine kendi hayvanınızın kimliğini kullanın. İsteği giriş yaptığınız tarayıcıda deneyebilirsiniz.
+
+```http
+GET /api/hayvanlar/3/asilar?baslangic=2026-01-01&bitis=2026-12-31 HTTP/1.1
+Host: localhost:5083
+```
+
+### Örnek yanıt (200 OK)
+
+```json
+[
+  {
+    "id": 12,
+    "ad": "Karma",
+    "tarih": "2026-05-12",
+    "sonrakiDoz": "2027-05-12"
+  }
+]
+```
+
+Eşleşme yoksa 200 ve boş liste döner. Geçersiz tarih veya ters aralık 400, oturum eksikliği 401, rol yetersizliği 403, bulunamayan veya başka üyeye ait hayvan 404 döndürür.
