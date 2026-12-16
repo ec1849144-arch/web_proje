@@ -82,3 +82,22 @@ Host: localhost:5083
 ```
 
 Eşleşme yoksa 200 ve boş liste döner. Geçersiz tarih veya ters aralık 400, oturum eksikliği 401, rol yetersizliği 403, bulunamayan veya başka üyeye ait hayvan 404 döndürür.
+
+## Dokuzuncu gün — MCP sunucusu
+
+Uygulamayı çalıştırıp Üye hesabıyla giriş yapın. Ana sayfadan **MCP bağlantısı** ekranını açın. Buradaki hayvan ve hizmet numaraları oturumunuza ait örnekleri denemek içindir. **Anahtar oluştur** düğmesi 15 dakika geçerli bir Authorization değeri üretir. Anahtarı özel tutun ve ekran görüntüsünün dışında bırakın.
+
+### MCP Inspector ile deneme
+
+1. Node.js kurulu bir terminalde `npx -y @modelcontextprotocol/inspector` çalıştırın. Terminaldeki bağlantıyı açın.
+2. Streamable HTTP seçip uygulamada gösterilen adresi girin. Varsayılan adres `http://localhost:5083/mcp` şeklindedir.
+3. Özel HTTP başlığının adını `Authorization` yapın. Değerine uygulamanın verdiği `Bearer` ile başlayan metnin tamamını yapıştırın. Bağlanıp Tools bölümünde List Tools seçin.
+4. Aşağıdaki örneklerde kendi kayıtlarınıza ait numaraları ve kliniğin açık olduğu gelecek bir tarihi kullanın. Son çağrı veritabanına bir talep ekler.
+
+| Araç | Örnek girdiler | Sonuç |
+|---|---|---|
+| asi_takvimi | `{"hayvanId":1}` | Aşı geçmişi ve aynı isimli son uygulamaya göre yaklaşan dozlar |
+| uygun_saatler | `{"hayvanId":1,"hizmetId":1,"tarih":"2027-01-04"}` | Hekim numaraları ve vardiya başlangıcından itibaren 15 dakika aralıklarla uygun saatler |
+| randevu_olustur | `{"hayvanId":1,"hizmetId":1,"hekimId":1,"tarih":"2027-01-04","saat":"09:00"}` | Uygunluk tekrar kontrol edilir. Talep Bekliyor durumunda kaydedilir veya hata nedeni döner. |
+
+Aşı aracı REST API ile AsiServisi sınıfını, randevu araçları MVC ile RandevuServisi sınıfını paylaşır. Üye kimliği doğrulanmış erişim anahtarından alınır. Çalışma saatleri Türkiye saatidir. 401 yanıtında yeni anahtar üretip bağlantı başlığını güncelleyin.

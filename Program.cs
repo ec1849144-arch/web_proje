@@ -22,6 +22,17 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Hesap/Giris";
     options.AccessDeniedPath = "/Hesap/YetkiYok";
 });
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddAuthentication().AddBearerToken("KlinikMcp");
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("McpUye", policy => policy.AddAuthenticationSchemes("KlinikMcp")
+        .RequireAuthenticatedUser().RequireRole("Üye"));
+});
+builder.Services.AddMcpServer()
+    .WithHttpTransport(options => options.Stateless = true)
+    .WithTools<VeterinerKlinigi.Services.KlinikAraclari>();
+
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
@@ -37,6 +48,7 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapMcp("/mcp").RequireAuthorization("McpUye");
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

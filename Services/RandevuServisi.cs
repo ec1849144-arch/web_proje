@@ -105,4 +105,40 @@ public class RandevuServisi(KlinikContext db)
         await islem.CommitAsync();
         return null;
     }
+
+    public async Task<string> UygunSaatler(string sahipId, int hayvanId, int hizmetId, DateOnly tarih)
+    {
+        if (tarih < DateOnly.FromDateTime(Simdi)) return "Geçmiş gün seçilemez.";
+        if (!await db.Hayvanlar.AnyAsync(h => h.Id == hayvanId && h.SahipId == sahipId))
+            return "Hayvan bulunamadı.";
+        var hizmet = await db.Hizmetler.FindAsync(hizmetId);
+        if (hizmet == null) return "Hizmet bulunamadı.";
+        var gun = tarih.ToDateTime(TimeOnly.MinValue);
+        var son = gun.AddDays(1);
+        var vardiyalar = await db.Saatler.Where(m => m.Gun == (int)tarih.DayOfWeek).ToListAsync();
+        var dolu = await db.Randevular.Where(r => r.Baslangic < son && r.Bitis > gun
+            && r.Durum != "Reddedildi" && r.Durum != "İptal")
+            .Select(r => new { r.HekimId, r.HayvanId, r.Baslangic, r.Bitis }).ToListAsync();
+        var sonuc = new List<object>();
+        foreach (var hekim in await Hekimler(hizmetId).ToListAsync())
+        {
+            var saatler = new SortedSet<string>();
+            foreach (var mesai in vardiyalar.Where(m => m.HekimId == hekim.Id))
+            {
+                var bas = tarih.ToDateTime(mesai.Baslangic);
+                var sinir = tarih.ToDateTime(mesai.Bitis).AddMinutes(-hizmet.SureDakika);
+                for (; bas <= sinir; bas = bas.AddMinutes(15))
+                {
+                    var bitis = bas.AddMinutes(hizmet.SureDakika);
+                    if (bas <= Simdi || !vardiyalar.Any(m => m.HekimId == null &&
+                        tarih.ToDateTime(m.Baslangic) <= bas && tarih.ToDateTime(m.Bitis) >= bitis)) continue;
+                    if (!dolu.Any(r => (r.HekimId == hekim.Id || r.HayvanId == hayvanId)
+                        && r.Baslangic < bitis && bas < r.Bitis))
+                        saatler.Add(bas.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture));
+                }
+            }
+            if (saatler.Count > 0) sonuc.Add(new { hekimId = hekim.Id, hekim.Ad, saatler });
+        }
+        return System.Text.Json.JsonSerializer.Serialize(new { tarih, hizmet.SureDakika, hizmet.Ucret, sonuc });
+    }
 }

@@ -1,0 +1,30 @@
+@using VeterinerKlinigi.Models
+@{
+    Layout = "_Klinik";
+    ViewData["UyeSayfasi"] = true;
+    ViewData["Title"] = "MCP bağlantısı";
+}
+<h1>MCP bağlantısı</h1>
+<section>
+    <p>Streamable HTTP · <code>@($"{Context.Request.Scheme}://{Context.Request.Host}/mcp")</code></p>
+    <p>Anahtar 15 dakika boyunca hesabından aşı sorgulama ve randevu oluşturma yetkisi verir. Yalnızca kendi istemcine gir.</p>
+    <form asp-action="Anahtar" method="post"><button>Anahtar oluştur</button></form>
+    @if (ViewBag.Anahtar != null)
+    {
+        <label>Authorization başlığı
+            <textarea class="form-control" readonly rows="3" onclick="this.select()">Bearer @ViewBag.Anahtar</textarea>
+        </label>
+    }
+</section>
+<section>
+    <h2>Hayvanlarım</h2>
+    @foreach (Hayvan h in ViewBag.Hayvanlar)
+    {
+        <p>@h.Ad · hayvanId = @h.Id</p>
+    }
+    <h2>Hizmetler</h2>
+    @foreach (Hizmet h in ViewBag.Hizmetler)
+    {
+        <p>@h.Ad · hizmetId = @h.Id · @h.SureDakika dk · @h.Ucret ₺</p>
+    }
+</section>
