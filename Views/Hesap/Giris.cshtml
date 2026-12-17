@@ -1,7 +1,6 @@
 @model VeterinerKlinigi.Models.HesapFormu
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><title>Giriş yap</title></head>
-<body><main>
+@{ Layout = "_Klinik"; }
+<section class="auth">
 <h1>Giriş yap</h1>
 <form asp-action="Giris" method="post">
     <div asp-validation-summary="All"></div>
@@ -10,5 +9,4 @@
     
     <button>Giriş yap</button>
 </form>
-<a href="/">Ana sayfa</a>
-</main></body></html>
+</section>

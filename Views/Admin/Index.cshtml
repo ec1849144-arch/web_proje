@@ -1,8 +1,7 @@
 @model List<Microsoft.AspNetCore.Identity.IdentityUser>
 @inject Microsoft.AspNetCore.Identity.UserManager<Microsoft.AspNetCore.Identity.IdentityUser> Uyeler
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><title>Admin paneli</title></head>
-<body><main>
+@{ Layout = "_Klinik"; }
+
 <h1>Admin paneli</h1>
 <a href="/Takvim">Randevu yönetimi</a>
 <p><a href="/Klinik">Hizmetler, hekimler ve çalışma saatleri</a></p>
@@ -23,5 +22,3 @@
     </td></tr>
 }
 </tbody></table>
-<a href="/">Ana sayfa</a>
-</main></body></html>
